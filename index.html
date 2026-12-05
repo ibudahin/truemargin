@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TrueMargin — your real Etsy profit per listing</title>
-<meta name="description" content="See what you actually keep per Etsy sale after transaction, processing, listing, ads and currency fees.">
+<meta name="description" content="See what you actually keep per Etsy sale after transaction, processing, listing, ads, currency and regulatory fees.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ibudahin.github.io/truemargin/">
 <meta property="og:title" content="Your Etsy listing shows $24. You keep $9.97.">
@@ -108,6 +108,22 @@
           <select id="conv"><option value="0" selected>No — 0%</option><option value="0.025">Yes — 2.5%</option></select></div>
         <div><label for="qty">Quantity of listings in this sale</label><input id="qty" type="number" min="1" step="1" value="1"></div>
       </div>
+      <div class="row" style="grid-template-columns:1fr">
+        <div><label for="reg">Regulatory operating fee — your shop's country</label>
+          <select id="reg">
+            <option value="0" selected>Not charged here — US, Germany, Australia… 0%</option>
+            <option value="0.0048">United Kingdom — 0.48%</option>
+            <option value="0.005">Canada — 0.50%</option>
+            <option value="0.008">Italy — 0.80%</option>
+            <option value="0.0088">Spain — 0.88%</option>
+            <option value="0.0114">France — 1.14%</option>
+            <option value="0.0124">Vietnam — 1.24%</option>
+            <option value="0.0167">Türkiye — 1.67%</option>
+            <option value="0.0197">Hungary — 1.97%</option>
+            <option value="0.0005">India — 0.05%</option>
+          </select>
+          <p class="hint" id="reghint">Set from the country above. Only 9 countries charge it — override if your shop is registered elsewhere.</p></div>
+      </div>
 
       <div class="out">
         <div style="font-size:13px;color:var(--muted)">Net profit per sale</div>
@@ -133,9 +149,17 @@
     </div>
   </div>
 
+  <h2 id="why">Why this isn't a lead magnet</h2>
+  <div class="steps">
+    <div class="step"><b>Rates come from Etsy, not from me</b><p>Every number matches Etsy's <a href="https://www.etsy.com/legal/fees/">published fee schedule</a> and its <a href="https://help.etsy.com/hc/en-gb/articles/1500011073202-What-is-a-Regulatory-Operating-Fee">regulatory fee table</a>, checked 5 Dec 2026 — including the June 2026 increases.</p></div>
+    <div class="step"><b>Built by a seller</b><p>I sell physical goods on Etsy and got my own margin wrong for a year. This page is that spreadsheet, published as-is. No signup, no cookies, no trackers — the math runs in your browser.</p></div>
+    <div class="step"><b>Honest about the limits</b><p>It is an estimate: no income tax, VAT on fees, Etsy Ads or subscription fees. Enough to see which listings lose money — not a substitute for bookkeeping.</p></div>
+  </div>
+  <p class="micro" style="margin-top:14px">Question before you buy? Email <a href="mailto:ibudahin@gmail.com">ibudahin@gmail.com</a> — you get me, not a support queue.</p>
+
   <footer>
-    Fee math follows Etsy's published fees: $0.20 listing fee per item, 6.5% transaction fee on item + shipping, payment processing by country, offsite ads 12% / 15% only on attributed sales, 2.5% currency conversion.
-    Verify current rates at etsy.com/legal/fees. This calculator is an estimate, not tax or accounting advice.
+    Fee math follows Etsy's published fees: $0.20 listing fee per item, 6.5% transaction fee on item + shipping, payment processing by country, offsite ads 12% / 15% only on attributed sales, 2.5% currency conversion, and the regulatory operating fee where Etsy charges it.
+    Verify current rates at <a href="https://www.etsy.com/legal/fees/">etsy.com/legal/fees</a>. This calculator is an estimate, not tax or accounting advice.
   </footer>
 </div>
 
@@ -179,7 +203,7 @@ const FEE = {
 const $ = id => document.getElementById(id);
 const money = n => (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2);
 
-function feesFor({ price, ship, region, ads, conv, qty, shipcost, cogs }) {
+function feesFor({ price, ship, region, ads, conv, reg, qty, shipcost, cogs }) {
   const gross = price + ship;
   const proc = FEE.processing[region] || FEE.processing.US;
   const listing = FEE.listing * Math.max(1, qty);
@@ -187,12 +211,24 @@ function feesFor({ price, ship, region, ads, conv, qty, shipcost, cogs }) {
   const processing = gross * proc.pct + proc.fixed;
   const offsite = gross * ads;
   const conversion = gross * conv;
-  const totalFees = listing + transaction + processing + offsite + conversion;
+  const regulatory = gross * reg;
+  const totalFees = listing + transaction + processing + offsite + conversion + regulatory;
   const net = gross - totalFees - shipcost - cogs;
-  const k = FEE.transaction + proc.pct + ads + conv;
+  const k = FEE.transaction + proc.pct + ads + conv + reg;
   const fixed = listing + proc.fixed + shipcost + cogs;
   const breakeven = gross > 0 ? (fixed / (1 - k)) - ship : 0;
-  return { gross, listing, transaction, processing, offsite, conversion, totalFees, net, breakeven, k, fixed };
+  return { gross, listing, transaction, processing, offsite, conversion, regulatory, totalFees, net, breakeven, k, fixed };
+}
+
+// Regulatory Operating Fee is charged on item + shipping, by seller country.
+// Rates from help.etsy.com (Regulatory Operating Fee), checked 5 Dec 2026.
+const REG_BY_REGION = { US: 0, UK: 0.0048, EU: 0, CA: 0.005, AU: 0 };
+function syncRegFromRegion() {
+  const r = $("region").value;
+  if (REG_BY_REGION[r] !== undefined) $("reg").value = String(REG_BY_REGION[r]);
+  $("reghint").textContent = r === "EU"
+    ? "EU country rates: Germany 0%, Italy 0.80%, Spain 0.88%, France 1.14% — pick yours above."
+    : "Set from the country above. Only 9 countries charge it — override if your shop is registered elsewhere.";
 }
 
 function render() {
@@ -204,6 +240,7 @@ function render() {
     region: $("region").value,
     ads: parseFloat($("ads").value) || 0,
     conv: parseFloat($("conv").value) || 0,
+    reg: parseFloat($("reg").value) || 0,
     qty: parseInt($("qty").value, 10) || 1
   };
   const f = feesFor(v);
@@ -220,6 +257,7 @@ function render() {
     ["Transaction fee (6.5%)", -f.transaction],
     ["Payment processing", -f.processing]
   ];
+  if (f.regulatory > 0) rows.push(["Regulatory operating fee", -f.regulatory]);
   if (f.offsite > 0) rows.push(["Offsite ads", -f.offsite]);
   if (f.conversion > 0) rows.push(["Currency conversion", -f.conversion]);
   rows.push(["Shipping you pay", -v.shipcost]);
@@ -246,6 +284,7 @@ $("buy").addEventListener("click", e => {
     "?subject=" + encodeURIComponent("Etsy shop report") +
     "&body=" + encodeURIComponent("Hi! I want the $19 Etsy margin report.\n\nShop link:\nApprox. number of listings:\nI'll attach my CSV export.");
 });
+$("region").addEventListener("change", syncRegFromRegion);
 
 render();
 </script>
