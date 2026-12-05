@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Etsy margin report — TrueMargin</title>
+<meta name="description" content="What the $19 Etsy margin report looks like: net profit per listing, price floor for each one, and the fixes worth doing first.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f7a52'/%3E%3Ctext x='50' y='70' font-size='60' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#111418; --muted:#5b6470; --line:#e5e8ec; --bg:#fbfbfa;
+    --accent:#0f7a52; --accent-ink:#0b5c3e; --bad:#b42318; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{font-weight:700;letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  a{color:var(--accent)}
+  .badge{display:inline-block;font-size:12px;color:var(--accent-ink);background:#e8f4ee;
+    padding:4px 9px;border-radius:999px;font-weight:600}
+  h1{font-size:clamp(26px,4vw,38px);line-height:1.1;letter-spacing:-.03em;margin:14px 0 6px}
+  .sub{color:var(--muted);margin:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:0 0 24px}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat b{display:block;font-size:19px;letter-spacing:-.01em}
+  .stat span{font-size:12px;color:var(--muted)}
+  h2{font-size:20px;letter-spacing:-.02em;margin:30px 0 10px}
+  .fix{border-left:3px solid var(--accent);background:#f3f8f5;padding:12px 14px;border-radius:0 10px 10px 0;margin:10px 0}
+  .fix b{color:var(--accent-ink)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th{font-size:12px;color:var(--muted);font-weight:600;text-align:right;background:#fafbfa}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  tr:last-child td{border-bottom:0}
+  td.neg{color:var(--bad);font-weight:600}
+  .note{font-size:13px;color:var(--muted);margin:12px 0 0}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:26px 0 10px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+    padding:14px 22px;border-radius:12px;font-weight:600}
+  .btn:hover{background:var(--accent-ink)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  footer{margin:36px 0 28px;color:var(--muted);font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">True<span>Margin</span></div>
+    <a href="index.html">← Back to the free calculator</a>
+  </header>
+
+  <span class="badge">Sample report</span>
+  <h1>Margin report — Test Shop</h1>
+  <p class="sub">This is a real output from the report script on a demo shop. Your report is built from your own CSV and your own costs.</p>
+
+  <div class="stats">
+    <div class="stat"><b>10</b><span>orders</span></div>
+    <div class="stat"><b>7</b><span>listings</span></div>
+    <div class="stat"><b>$280.00</b><span>revenue</span></div>
+    <div class="stat"><b>$31.90</b><span>Etsy fees</span></div>
+    <div class="stat"><b>$147.00</b><span>net · 52.5%</span></div>
+  </div>
+
+  <h2>What to fix first</h2>
+  <div class="fix"><b>1 listing loses money.</b> Gift wrap add-on loses $0.14 on a $2.00 sale (−7.0%). Its floor is $2.15 — raise it above that, bundle it, or drop it.</div>
+  <p class="note">Every other listing is above 15% margin. The table below is your priority order — worst first.</p>
+
+  <h2>Worst margin first</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Listing</th><th>Units</th><th>Revenue</th><th>Fees</th><th>Net</th><th>Net/sale</th><th>Margin</th><th>Price floor</th></tr></thead>
+      <tbody>
+        <tr><td>Gift wrap add-on</td><td>1</td><td>$2.00</td><td>$0.64</td><td class="neg">−$0.14</td><td class="neg">−$0.14</td><td class="neg">−7.0%</td><td>$2.15</td></tr>
+        <tr><td>Digital pattern</td><td>1</td><td>$3.00</td><td>$0.73</td><td>$2.27</td><td>$2.27</td><td>75.5%</td><td>$0.50</td></tr>
+        <tr><td>Sticker pack</td><td>3</td><td>$13.50</td><td>$2.13</td><td>$7.57</td><td>$2.52</td><td>56.1%</td><td>$2.71</td></tr>
+        <tr><td>Poster A3</td><td>1</td><td>$20.00</td><td>$2.35</td><td>$11.75</td><td>$11.75</td><td>58.7%</td><td>$7.02</td></tr>
+        <tr><td>Candle, 8oz</td><td>3</td><td>$68.00</td><td>$7.56</td><td>$34.04</td><td>$11.35</td><td>50.1%</td><td>$12.21</td></tr>
+        <tr><td>Linen tote bag</td><td>2</td><td>$88.00</td><td>$9.26</td><td>$44.34</td><td>$22.17</td><td>50.4%</td><td>$19.50</td></tr>
+        <tr><td>Ceramic mug, speckled</td><td>3</td><td>$85.50</td><td>$9.22</td><td>$47.18</td><td>$15.73</td><td>55.2%</td><td>$12.98</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Price floor = break-even if the listing sells alone. In a multi-item order Etsy's $0.25 processing fee is shared, so a bundled add-on can be slightly above its floor.</p>
+  <p class="note">You also get the same numbers as a CSV, ready for Excel or Google Sheets.</p>
+
+  <div class="cta">
+    <a class="btn" href="https://app.lava.top/en/products/3c8f2202-7e39-45b2-9fd8-2430eac56e61?currency=USD">Get my full shop report — $19</a>
+    <a class="btn ghost" href="index.html">Try the free calculator</a>
+  </div>
+  <p class="note">One-time. No subscription. Refund if the report doesn't give you at least one concrete change that improves your margin.</p>
+
+  <footer>
+    “Test Shop” is a demo dataset, not a real store. Fees: $0.20 listing, 6.5% transaction on item + shipping, 3% + $0.25 payment processing (US), no offsite ads, no currency conversion. Tax is not included.
+  </footer>
+</div>
+</body>
+</html>

@@ -57,6 +57,7 @@
   .btn:hover{background:var(--accent-ink)}
   .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
   .micro{font-size:13px;color:var(--muted);max-width:46ch}
+  .micro a{color:var(--accent)}
   h2{font-size:22px;letter-spacing:-.02em;margin:34px 0 10px}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 0}
   @media(max-width:700px){.steps{grid-template-columns:1fr}}
@@ -67,6 +68,7 @@
   footer a{color:var(--muted)}
   .badge{display:inline-block;font-size:12px;color:var(--accent-ink);background:#e8f4ee;
     padding:4px 9px;border-radius:999px;margin-bottom:10px;font-weight:600}
+  #customrow{display:none}
 </style>
 </head>
 <body>
@@ -87,26 +89,42 @@
         <div><label for="shipcost">Actual shipping cost ($)</label><input id="shipcost" type="number" min="0" step="0.01" value="4.80"></div>
         <div><label for="cogs">Product cost, materials ($)</label><input id="cogs" type="number" min="0" step="0.01" value="6.50"></div>
       </div>
-      <div class="row">
+      <div class="row" style="grid-template-columns:1fr">
         <div><label for="region">Etsy Payments country</label>
           <select id="region">
             <option value="US" selected>United States — 3% + $0.25</option>
-            <option value="UK">United Kingdom — 4% + $0.25</option>
-            <option value="EU">Eurozone — 4% + $0.30</option>
-            <option value="CA">Canada — 3% + $0.30</option>
-            <option value="AU">Australia — 3% + $0.30</option>
-          </select></div>
+            <option value="UK">United Kingdom — 4% + £0.20</option>
+            <option value="EU">Eurozone — 4% + €0.30</option>
+            <option value="CA">Canada, domestic/US orders — 3% + C$0.25</option>
+            <option value="CA-INTL">Canada, international — 4% + C$0.25</option>
+            <option value="AU">Australia, domestic — 3% + A$0.25</option>
+            <option value="AU-INTL">Australia, international — 4% + A$0.25</option>
+            <option value="NZ">New Zealand, domestic — 3% + NZ$0.30</option>
+            <option value="NZ-INTL">New Zealand, international — 4% + NZ$0.30</option>
+            <option value="IN">India — 5% + ₹25</option>
+            <option value="JP">Japan — 6% + $0.30</option>
+            <option value="CUSTOM">Other — enter my rate</option>
+          </select>
+          <p class="hint" id="prochint"></p></div>
+      </div>
+      <div class="row" id="customrow">
+        <div><label for="custpct">Processing %</label><input id="custpct" type="number" min="0" step="0.1" value="4"></div>
+        <div><label for="custfixed">Fixed fee per order (USD)</label><input id="custfixed" type="number" min="0" step="0.01" value="0.30"></div>
+      </div>
+      <div class="row" style="grid-template-columns:1fr">
         <div><label for="ads">Offsite ads</label>
           <select id="ads">
             <option value="0" selected>Not attributed / opted out — 0%</option>
             <option value="0.15">Attributed, shop under $10k/yr — 15%</option>
             <option value="0.12">Attributed, shop over $10k/yr — 12%</option>
-          </select></div>
+          </select>
+          <p class="hint">Charged on the order total, capped at $100 per order. Shops under $10k/yr can opt out.</p></div>
       </div>
       <div class="row">
-        <div><label for="conv">Currency conversion (buyer pays in another currency)</label>
-          <select id="conv"><option value="0" selected>No — 0%</option><option value="0.025">Yes — 2.5%</option></select></div>
-        <div><label for="qty">Quantity of listings in this sale</label><input id="qty" type="number" min="1" step="1" value="1"></div>
+        <div><label for="conv">Currency conversion</label>
+          <select id="conv"><option value="0" selected>No — 0%</option><option value="0.025">Yes — 2.5%</option></select>
+          <p class="hint">Only when your listing currency differs from your bank account currency.</p></div>
+        <div><label for="qty">Units sold in this order</label><input id="qty" type="number" min="1" step="1" value="1"></div>
       </div>
       <div class="row" style="grid-template-columns:1fr">
         <div><label for="reg">Regulatory operating fee — your shop's country</label>
@@ -122,7 +140,7 @@
             <option value="0.0197">Hungary — 1.97%</option>
             <option value="0.0005">India — 0.05%</option>
           </select>
-          <p class="hint" id="reghint">Set from the country above. Only 9 countries charge it — override if your shop is registered elsewhere.</p></div>
+          <p class="hint" id="reghint"></p></div>
       </div>
 
       <div class="out">
@@ -139,7 +157,8 @@
         <h2 style="margin-top:0">Want this for all 120 of your listings?</h2>
         <p class="sub" style="font-size:15px;margin-bottom:16px">Send me your Etsy CSV. Within 24 hours you get a report: net margin per listing, your 10 biggest losers, and a price floor for each one.</p>
         <a class="btn" id="buy" href="#buy">Get my full shop report — $19</a>
-        <p class="micro" style="margin-top:10px">One-time. No subscription. Refund if the report doesn't give you at least one concrete change that improves your margin.</p>
+        <p class="micro" style="margin-top:10px"><a href="sample-report.html">See a sample report →</a></p>
+        <p class="micro" style="margin-top:6px">One-time. No subscription. Refund if the report doesn't give you at least one concrete change that improves your margin.</p>
       </div>
       <div class="steps">
         <div class="step"><b>1. Free calc</b><p>Check one listing right here.</p></div>
@@ -153,12 +172,12 @@
   <div class="steps">
     <div class="step"><b>Rates come from Etsy, not from me</b><p>Every number matches Etsy's <a href="https://www.etsy.com/legal/fees/">published fee schedule</a> and its <a href="https://help.etsy.com/hc/en-gb/articles/1500011073202-What-is-a-Regulatory-Operating-Fee">regulatory fee table</a>, checked 5 Dec 2026 — including the June 2026 increases.</p></div>
     <div class="step"><b>Built by a seller</b><p>I sell physical goods on Etsy and got my own margin wrong for a year. This page is that spreadsheet, published as-is. No signup, no cookies, no trackers — the math runs in your browser.</p></div>
-    <div class="step"><b>Honest about the limits</b><p>It is an estimate: no income tax, VAT on fees, Etsy Ads or subscription fees. Enough to see which listings lose money — not a substitute for bookkeeping.</p></div>
+    <div class="step"><b>Honest about the limits</b><p>It is an estimate: no income tax, VAT on fees, Etsy Ads or subscription fees. Non-US processing fees are converted to USD at the 5 Dec 2026 rate. Enough to see which listings lose money — not a substitute for bookkeeping.</p></div>
   </div>
   <p class="micro" style="margin-top:14px">Question before you buy? Email <a href="mailto:ibudahin@gmail.com">ibudahin@gmail.com</a> — you get me, not a support queue.</p>
 
   <footer>
-    Fee math follows Etsy's published fees: $0.20 listing fee per item, 6.5% transaction fee on item + shipping, payment processing by country, offsite ads 12% / 15% only on attributed sales, 2.5% currency conversion, and the regulatory operating fee where Etsy charges it.
+    Fee math follows Etsy's published fees: $0.20 listing fee per item, 6.5% transaction fee on item + shipping, payment processing by country, offsite ads 12% / 15% only on attributed sales (capped at $100 per order), 2.5% currency conversion, and the regulatory operating fee where Etsy charges it. Non-US flat processing fees are shown in their USD equivalent at the 5 Dec 2026 rate.
     Verify current rates at <a href="https://www.etsy.com/legal/fees/">etsy.com/legal/fees</a>. This calculator is an estimate, not tax or accounting advice.
   </footer>
 </div>
@@ -192,42 +211,89 @@ function resolvePayUrl() {
 const FEE = {
   listing: 0.20,
   transaction: 0.065,
+  // Etsy payment processing, checked 5 Dec 2026. `fixed` is the USD
+  // equivalent of the local-currency flat fee (Etsy charges it in local
+  // currency). Rates: EUR .9238, GBP .7707, CAD 1.4229, AUD 1.5189,
+  // NZD 1.8586, INR 93.07 per USD.
   processing: {
     US: { pct: 0.03, fixed: 0.25 },
-    UK: { pct: 0.04, fixed: 0.25 },
-    EU: { pct: 0.04, fixed: 0.30 },
-    CA: { pct: 0.03, fixed: 0.30 },
-    AU: { pct: 0.03, fixed: 0.30 }
+    UK: { pct: 0.04, fixed: 0.26 },
+    EU: { pct: 0.04, fixed: 0.32 },
+    CA: { pct: 0.03, fixed: 0.18 },
+    "CA-INTL": { pct: 0.04, fixed: 0.18 },
+    AU: { pct: 0.03, fixed: 0.16 },
+    "AU-INTL": { pct: 0.04, fixed: 0.16 },
+    NZ: { pct: 0.03, fixed: 0.16 },
+    "NZ-INTL": { pct: 0.04, fixed: 0.16 },
+    IN: { pct: 0.05, fixed: 0.27 },
+    JP: { pct: 0.06, fixed: 0.30 }
   }
 };
-const $ = id => document.getElementById(id);
-const money = n => (n < 0 ? "-$" : "$") + Math.abs(n).toFixed(2);
 
-function feesFor({ price, ship, region, ads, conv, reg, qty, shipcost, cogs }) {
-  const gross = price + ship;
-  const proc = FEE.processing[region] || FEE.processing.US;
-  const listing = FEE.listing * Math.max(1, qty);
-  const transaction = gross * FEE.transaction;
-  const processing = gross * proc.pct + proc.fixed;
-  const offsite = gross * ads;
-  const conversion = gross * conv;
-  const regulatory = gross * reg;
-  const totalFees = listing + transaction + processing + offsite + conversion + regulatory;
-  const net = gross - totalFees - shipcost - cogs;
-  const k = FEE.transaction + proc.pct + ads + conv + reg;
-  const fixed = listing + proc.fixed + shipcost + cogs;
-  const breakeven = gross > 0 ? (fixed / (1 - k)) - ship : 0;
-  return { gross, listing, transaction, processing, offsite, conversion, regulatory, totalFees, net, breakeven, k, fixed };
-}
+const PROC_HINT = {
+  US: "Payment processing: 3% + $0.25 (USD).",
+  UK: "Payment processing: 4% + £0.20 — ≈$0.26 at the 5 Dec 2026 rate.",
+  EU: "Payment processing: 4% + €0.30 — ≈$0.32 at the 5 Dec 2026 rate.",
+  CA: "Payment processing: 3% + C$0.25 — ≈$0.18 at the 5 Dec 2026 rate.",
+  "CA-INTL": "Payment processing: 4% + C$0.25 — ≈$0.18 at the 5 Dec 2026 rate.",
+  AU: "Payment processing: 3% + A$0.25 — ≈$0.16 at the 5 Dec 2026 rate.",
+  "AU-INTL": "Payment processing: 4% + A$0.25 — ≈$0.16 at the 5 Dec 2026 rate.",
+  NZ: "Payment processing: 3% + NZ$0.30 — ≈$0.16 at the 5 Dec 2026 rate.",
+  "NZ-INTL": "Payment processing: 4% + NZ$0.30 — ≈$0.16 at the 5 Dec 2026 rate.",
+  IN: "Payment processing: 5% + ₹25 — ≈$0.27 at the 5 Dec 2026 rate.",
+  JP: "Payment processing: 6% + $0.30 (USD).",
+  CUSTOM: "Enter your country's processing rate and fixed fee below."
+};
 
 // Regulatory Operating Fee is charged on item + shipping, by seller country.
 // Rates from help.etsy.com (Regulatory Operating Fee), checked 5 Dec 2026.
-const REG_BY_REGION = { US: 0, UK: 0.0048, EU: 0, CA: 0.005, AU: 0 };
-function syncRegFromRegion() {
+const REG_BY_REGION = {
+  US: 0, UK: 0.0048, EU: 0, CA: 0.005, "CA-INTL": 0.005,
+  AU: 0, "AU-INTL": 0, NZ: 0, "NZ-INTL": 0, IN: 0.0005, JP: 0, CUSTOM: 0
+};
+
+const $ = id => document.getElementById(id);
+const money = n => {
+  const v = Math.abs(n) < 0.005 ? 0 : n;
+  return (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2);
+};
+
+function feesFor(v) {
+  const gross = v.price + v.ship;
+  const proc = v.region === "CUSTOM"
+    ? { pct: v.customPct, fixed: v.customFixed }
+    : (FEE.processing[v.region] || FEE.processing.US);
+  const listing = FEE.listing * Math.max(1, v.qty);
+  const transaction = gross * FEE.transaction;
+  const processing = gross * proc.pct + proc.fixed;
+  const offsite = Math.min(gross * v.ads, 100);
+  const conversion = gross * v.conv;
+  const regulatory = gross * v.reg;
+  const totalFees = listing + transaction + processing + offsite + conversion + regulatory;
+  const net = gross - totalFees - v.shipcost - v.cogs;
+  return { gross, listing, transaction, processing, offsite, conversion, regulatory, totalFees, net };
+}
+
+function netAt(price, v) {
+  return feesFor(Object.assign({}, v, { price: price })).net;
+}
+
+function breakevenPrice(v) {
+  if (netAt(0, v) >= 0) return 0;
+  let lo = 0, hi = 100000;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (netAt(mid, v) >= 0) hi = mid; else lo = mid;
+  }
+  return hi;
+}
+
+function syncRegion() {
   const r = $("region").value;
+  $("prochint").textContent = PROC_HINT[r] || "";
   if (REG_BY_REGION[r] !== undefined) $("reg").value = String(REG_BY_REGION[r]);
   $("reghint").textContent = r === "EU"
-    ? "EU country rates: Germany 0%, Italy 0.80%, Spain 0.88%, France 1.14% — pick yours above."
+    ? "Eurozone rates differ: Germany 0%, Italy 0.80%, Spain 0.88%, France 1.14% — pick yours in the dropdown above."
     : "Set from the country above. Only 9 countries charge it — override if your shop is registered elsewhere.";
 }
 
@@ -241,13 +307,17 @@ function render() {
     ads: parseFloat($("ads").value) || 0,
     conv: parseFloat($("conv").value) || 0,
     reg: parseFloat($("reg").value) || 0,
-    qty: parseInt($("qty").value, 10) || 1
+    qty: parseInt($("qty").value, 10) || 1,
+    customPct: (parseFloat($("custpct").value) || 0) / 100,
+    customFixed: parseFloat($("custfixed").value) || 0
   };
+  $("customrow").style.display = v.region === "CUSTOM" ? "grid" : "none";
+
   const f = feesFor(v);
   const el = $("net");
   el.textContent = money(f.net);
-  el.classList.toggle("neg", f.net < 0);
-  const marginPct = f.gross > 0 ? (f.net / f.gross) * 100 : 0;
+  el.classList.toggle("neg", f.net < -0.005);
+  const marginPct = f.gross > 0 ? (Math.abs(f.net / f.gross) < 0.0005 ? 0 : f.net / f.gross * 100) : 0;
   $("margin").textContent = f.gross > 0
     ? marginPct.toFixed(1) + "% of revenue · " + money(f.net / Math.max(1, v.qty)) + " per unit"
     : "Enter a price";
@@ -268,8 +338,9 @@ function render() {
     `<tr${i === rows.length - 1 ? ' style="border-top:1px solid #cfe9dd"' : ''}><td>${k}</td><td>${money(val)}</td></tr>`
   ).join("");
 
-  $("breakeven").textContent = f.breakeven > 0
-    ? "Breakeven item price: " + money(f.breakeven) + " — below this you pay to ship."
+  const be = breakevenPrice(v);
+  $("breakeven").textContent = be > 0
+    ? "Breakeven item price: " + money(be) + " — below this the sale costs you money."
     : "";
 }
 
@@ -284,8 +355,9 @@ $("buy").addEventListener("click", e => {
     "?subject=" + encodeURIComponent("Etsy shop report") +
     "&body=" + encodeURIComponent("Hi! I want the $19 Etsy margin report.\n\nShop link:\nApprox. number of listings:\nI'll attach my CSV export.");
 });
-$("region").addEventListener("change", syncRegFromRegion);
+$("region").addEventListener("change", syncRegion);
 
+syncRegion();
 render();
 </script>
 </body>
