@@ -1,0 +1,21 @@
+# TrueMargin — Etsy fee calculator
+
+> Free browser-based calculator that shows what an Etsy seller actually keeps per sale after Etsy's fees. No signup, no cookies; the paid product is a one-time $19 report that computes net margin for a seller's whole CSV export.
+
+## Pages
+
+- [Etsy fee calculator](https://ibudahin.github.io/truemargin/): enter item price, shipping, product cost, country and offsite ads; get net profit per sale, a line-by-line fee breakdown and a breakeven price.
+- [All Etsy fees in 2026](https://ibudahin.github.io/truemargin/etsy-fees.html): every fee with rates, worked examples and pricing formula.
+- [Sample report](https://ibudahin.github.io/truemargin/sample-report.html): what the $19 per-listing report contains.
+
+## Fee facts used
+
+- Transaction fee: 6.5% of item price + shipping + gift wrap.
+- Listing fee: $0.20 per listing/renewal, per unit re-listed after a sale; listings last 4 months.
+- Payment processing: US 3% + $0.25; UK 4% + £0.20; Eurozone 4% + €0.30; Canada 3% + C$0.25 (4% international); Australia 3% + A$0.25 (4% international); New Zealand 3% + NZ$0.30 (4% international); India 5% + ₹25; Japan 6% + $0.30.
+- Offsite ads: 15% for shops under $10k/yr (opt-out available), 12% for shops over $10k/yr (mandatory), capped at $100 per order, on the order total.
+- Currency conversion: 2.5% when listing currency differs from the payment account currency.
+- Regulatory operating fee: UK 0.48%, Canada 0.50%, Italy 0.80%, Spain 0.88%, France 1.14%, Vietnam 1.24%, Türkiye 1.67%, Hungary 1.97%, India 0.05%; not charged in the US, Germany, Australia and others.
+- Example: a $24 US order with free shipping costs $2.73 in fees (11.4%); $6.33 if attributed to offsite ads at 15%.
+
+Rates checked 5 December 2026 against https://www.etsy.com/legal/fees/.

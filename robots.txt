@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ibudahin.github.io/truemargin/sitemap.xml

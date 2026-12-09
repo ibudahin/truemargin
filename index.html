@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrueMargin — your real Etsy profit per listing</title>
-<meta name="description" content="See what you actually keep per Etsy sale after transaction, processing, listing, ads, currency and regulatory fees.">
+<title>Etsy Fee Calculator 2026 — What You Really Keep | TrueMargin</title>
+<meta name="description" content="Free Etsy fee calculator with 2026 rates: 6.5% transaction, payment processing, $0.20 listing, offsite ads 12–15%, currency conversion, regulatory fees. See your net profit per sale — no signup, no cookies.">
+<link rel="canonical" href="https://ibudahin.github.io/truemargin/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ibudahin.github.io/truemargin/">
-<meta property="og:title" content="Your Etsy listing shows $24. You keep $9.97.">
-<meta property="og:description" content="Free Etsy fee calculator — net profit per sale after transaction, processing, listing, offsite ads, currency and regulatory fees. No signup.">
+<meta property="og:title" content="Etsy fee calculator: your listing shows $24 — you keep $9.97.">
+<meta property="og:description" content="Free Etsy fee calculator with 2026 rates — net profit per sale after transaction, processing, listing, offsite ads, currency and regulatory fees. No signup.">
 <meta property="og:image" content="https://ibudahin.github.io/truemargin/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Your Etsy listing shows $24. You keep $9.97.">
+<meta name="twitter:title" content="Etsy fee calculator: your listing shows $24 — you keep $9.97.">
 <meta name="twitter:description" content="Free Etsy fee calculator — see exactly what you keep per sale.">
 <meta name="twitter:image" content="https://ibudahin.github.io/truemargin/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f7a52'/%3E%3Ctext x='50' y='70' font-size='60' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
@@ -70,14 +71,45 @@
     padding:4px 9px;border-radius:999px;margin-bottom:10px;font-weight:600}
   #customrow{display:none}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Etsy Fee Calculator",
+  "alternateName": "TrueMargin Etsy fee calculator",
+  "url": "https://ibudahin.github.io/truemargin/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Free Etsy fee calculator: net profit per sale after the 6.5% transaction fee, payment processing, the $0.20 listing fee, offsite ads, currency conversion and regulatory operating fees.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Net profit per Etsy sale",
+    "Line-by-line fee breakdown",
+    "Payment processing rates by country",
+    "Offsite ads 12% / 15% with the $100 cap",
+    "Currency conversion 2.5%",
+    "Regulatory operating fee by seller country",
+    "Breakeven item price"
+  ],
+  "publisher": { "@type": "Organization", "name": "TrueMargin" }
+}
+</script>
 </head>
 <body>
 <div class="wrap">
-  <header><div class="logo">True<span>Margin</span></div></header>
+  <header style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <a class="logo" href="./" style="text-decoration:none;color:inherit">True<span>Margin</span></a>
+    <nav style="font-size:14px;display:flex;gap:16px">
+      <a href="./" style="color:var(--ink);font-weight:600;text-decoration:none">Calculator</a>
+      <a href="etsy-fees.html" style="color:var(--muted);text-decoration:none">All Etsy fees</a>
+      <a href="sample-report.html" style="color:var(--muted);text-decoration:none">Sample report</a>
+    </nav>
+  </header>
 
   <span class="badge">Free calculator — no signup</span>
-  <h1>Your Etsy listing shows $24. <em>You keep $9.97.</em></h1>
-  <p class="sub">Paste your numbers once. See what you actually keep per sale after transaction, processing, listing, offsite ads, currency and regulatory fees.</p>
+  <h1>Etsy fee calculator: your listing shows $24 — <em>you keep $9.97.</em></h1>
+  <p class="sub">See what you actually keep per sale after transaction, processing, listing, offsite ads, currency and regulatory fees. Real 2026 rates — paste your numbers once, no signup.</p>
 
   <div class="grid">
     <div class="card">
@@ -150,6 +182,7 @@
         <table id="breakdown"></table>
       </div>
       <p class="hint" id="breakeven"></p>
+      <p class="micro" style="margin-top:8px"><a href="etsy-fees.html">Every Etsy fee in 2026, spelled out →</a></p>
     </div>
 
     <div>
@@ -192,11 +225,40 @@ const CONFIG = {
 };
 
 // Aggregate counters: counts only — no cookies, no identifiers.
-// "landing" = page opened, "buy" = someone went to checkout.
+// "landing" = page opened, "buy" = someone went to checkout. A ?utm_source=
+// label only selects which counter to increment ("landing--fb"); nothing about
+// the visitor is stored or sent.
 function ping(path) {
   try {
     fetch("https://abacus.jasoncameron.dev/hit/ibudahin-truemargin/" + path,
       { mode: "no-cors", keepalive: true, cache: "no-store" }).catch(() => {});
+  } catch (e) {}
+}
+
+function src() {
+  try {
+    const q = new URLSearchParams(location.search);
+    return (q.get("utm_source") || q.get("ref") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
+  } catch (e) { return ""; }
+}
+
+function track(ev) {
+  ping(ev);
+  const s = src();
+  if (s) ping(ev + "--" + s);
+}
+
+// Deep links: ?price=24&shipcost=4.80&cogs=6.50 pre-fill the calculator.
+function prefill() {
+  try {
+    const q = new URLSearchParams(location.search);
+    ["price", "ship", "shipcost", "cogs"].forEach(k => {
+      const raw = q.get(k);
+      if (raw === null) return;
+      const n = parseFloat(raw);
+      if (!isFinite(n) || n < 0) return;
+      $(k).value = String(Math.min(n, 100000));
+    });
   } catch (e) {}
 }
 
@@ -357,7 +419,7 @@ document.addEventListener("input", e => { if (e.target.closest(".card")) render(
 document.addEventListener("change", e => { if (e.target.closest(".card")) render(); });
 
 $("buy").addEventListener("click", e => {
-  ping("buy");
+  track("buy");
   const payUrl = resolvePayUrl();
   if (payUrl) { e.preventDefault(); location.href = payUrl; return; }
   e.preventDefault();
@@ -367,9 +429,10 @@ $("buy").addEventListener("click", e => {
 });
 $("region").addEventListener("change", syncRegion);
 
+prefill();
 syncRegion();
 render();
-ping("landing");
+track("landing");
 </script>
 </body>
 </html>
