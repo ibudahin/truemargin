@@ -104,6 +104,7 @@
     <nav style="font-size:14px;display:flex;gap:16px">
       <a href="./" style="color:var(--ink);font-weight:600;text-decoration:none">Calculator</a>
       <a href="etsy-fees.html" style="color:var(--muted);text-decoration:none">All Etsy fees</a>
+      <a href="etsy-offsite-ads.html" style="color:var(--muted);text-decoration:none">Offsite ads</a>
       <a href="sample-report.html" style="color:var(--muted);text-decoration:none">Sample report</a>
     </nav>
   </header>
@@ -210,7 +211,24 @@
   </div>
   <p class="micro" style="margin-top:14px">Question before you buy? Email <a href="mailto:ibudahin@gmail.com">ibudahin@gmail.com</a> — you get me, not a support queue.</p>
 
+  <h2 id="more">Go deeper</h2>
+  <div class="steps">
+    <a class="step" style="display:block;text-decoration:none;color:inherit" href="etsy-fees.html">
+      <b>How much does Etsy take? →</b>
+      <p>All six fees with rates and tables, what a $24 sale really leaves you, and the formula to price from the profit you want.</p>
+    </a>
+    <a class="step" style="display:block;text-decoration:none;color:inherit" href="etsy-offsite-ads.html">
+      <b>Offsite ads: 12% or 15% →</b>
+      <p>Why Etsy charges a fee you never opted into, what the $100 cap saves you, and when switching it off is the better trade.</p>
+    </a>
+    <a class="step" style="display:block;text-decoration:none;color:inherit" href="sample-report.html">
+      <b>What the $19 report looks like →</b>
+      <p>Net margin per listing, your ten biggest losers and a price floor for each — from your own CSV.</p>
+    </a>
+  </div>
+
   <footer>
+    Explained in full: <a href="etsy-fees.html">every Etsy fee in 2026</a> · <a href="etsy-offsite-ads.html">offsite ads at 12–15%</a>.
     Fee math follows Etsy's published fees: $0.20 listing fee per item, 6.5% transaction fee on item + shipping, payment processing by country, offsite ads 12% / 15% only on attributed sales (capped at $100 per order), 2.5% currency conversion, and the regulatory operating fee where Etsy charges it. Non-US flat processing fees are shown in their USD equivalent at the 5 Dec 2026 rate.
     Verify current rates at <a href="https://www.etsy.com/legal/fees/">etsy.com/legal/fees</a>. This calculator is an estimate, not tax or accounting advice.
   </footer>
@@ -250,6 +268,10 @@ function track(ev) {
 }
 
 // Deep links: ?price=24&shipcost=4.80&cogs=6.50 pre-fill the calculator.
+// Also accepts region (US, UK, EU, CA, CA-INTL, AU, AU-INTL, NZ, NZ-INTL, IN,
+// JP), ads (0, 0.12, 0.15), conv (0, 0.025), reg (a rate from the dropdown)
+// and qty — that is what the "try it with these numbers" links in the guide and
+// the offsite ads page use.
 function prefill() {
   try {
     const q = new URLSearchParams(location.search);
@@ -260,6 +282,35 @@ function prefill() {
       if (!isFinite(n) || n < 0) return;
       $(k).value = String(Math.min(n, 100000));
     });
+    const region = (q.get("region") || "").toUpperCase();
+    if (region && Array.from($("region").options).some(o => o.value === region)) {
+      $("region").value = region;
+    }
+    // Match by numeric value: "0.15", ".15", "15%" would not be a select value.
+    const pick = (id, raw) => {
+      if (raw === null) return;
+      const want = parseFloat(raw);
+      if (!isFinite(want)) return;
+      const opt = Array.from($(id).options).find(o => Math.abs(parseFloat(o.value) - want) < 1e-9);
+      if (opt) $(id).value = opt.value;
+    };
+    pick("ads", q.get("ads"));
+    pick("conv", q.get("conv"));
+    const qty = parseInt(q.get("qty"), 10);
+    if (isFinite(qty) && qty > 0) $("qty").value = String(Math.min(qty, 1000));
+  } catch (e) {}
+}
+
+// syncRegion() overwrites #reg from the country, so an explicit ?reg= in the
+// URL is applied after it, not inside prefill().
+function applyRegOverride() {
+  try {
+    const raw = new URLSearchParams(location.search).get("reg");
+    if (raw === null) return;
+    const want = parseFloat(raw);
+    if (!isFinite(want)) return;
+    const opt = Array.from($("reg").options).find(o => Math.abs(parseFloat(o.value) - want) < 1e-9);
+    if (opt) $("reg").value = opt.value;
   } catch (e) {}
 }
 
@@ -432,6 +483,7 @@ $("region").addEventListener("change", syncRegion);
 
 prefill();
 syncRegion();
+applyRegOverride();
 render();
 track("landing");
 </script>

@@ -6,6 +6,7 @@
 
 - [Etsy fee calculator](https://ibudahin.github.io/truemargin/): enter item price, shipping, product cost, country and offsite ads; get net profit per sale, a line-by-line fee breakdown and a breakeven price.
 - [All Etsy fees in 2026](https://ibudahin.github.io/truemargin/etsy-fees.html): every fee with rates, worked examples and pricing formula.
+- [Etsy offsite ads](https://ibudahin.github.io/truemargin/etsy-offsite-ads.html): the 12% / 15% rate, the $100 per-order cap, how attribution works and when opting out wins.
 - [Sample report](https://ibudahin.github.io/truemargin/sample-report.html): what the $19 per-listing report contains.
 
 ## Fee facts used
