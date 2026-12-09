@@ -191,11 +191,11 @@ const CONFIG = {
   email: "ibudahin@gmail.com"
 };
 
-// Aggregate counters (hits.sh): counts only — no cookies, no identifiers.
+// Aggregate counters: counts only — no cookies, no identifiers.
 // "landing" = page opened, "buy" = someone went to checkout.
 function ping(path) {
   try {
-    fetch("https://hits.sh/truemargin.ibudahin/" + path + ".svg",
+    fetch("https://abacus.jasoncameron.dev/hit/ibudahin-truemargin/" + path,
       { mode: "no-cors", keepalive: true, cache: "no-store" }).catch(() => {});
   } catch (e) {}
 }
