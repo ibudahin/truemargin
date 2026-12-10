@@ -429,7 +429,7 @@ function render() {
   $("cta").classList.remove("hidden");
   $("buy").href = payUrl();
   $("range").textContent = region + " · " + currency;
-  track("csv");
+  track("mc-parse");
 }
 
 function escapeHtml(s) {
@@ -482,7 +482,7 @@ const _analyse = analyse;
 analyse = function (text) { const r = _analyse(text); r.raw = text; return r; };
 
 $("buy").addEventListener("click", () => track("buy"));
-track("landing");
+track("mc");
 </script>
 </body>
 </html>
