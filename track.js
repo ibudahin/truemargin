@@ -49,26 +49,41 @@
     return String(v || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
   }
 
+  function pin(ch) {
+    try { sessionStorage.setItem("tm_ch", ch); } catch (e) {}
+    return ch;
+  }
+
+  // The first page of a visit sets the channel; every later page reuses it, so
+  // a visitor who came from Reddit and clicked through three pages is still
+  // "reddit" on page three (document.referrer there is our own host).
   function src() {
+    try {
+      var pinned = sessionStorage.getItem("tm_ch");
+      if (pinned) return pinned;
+    } catch (e) {}
     var tag = "";
     try {
       var q = new URLSearchParams(location.search);
       tag = clean(q.get("utm_source") || q.get("ref") || "");
     } catch (e) {}
-    if (tag) return tag;
+    // Internal CTAs carry ?utm_source=guide-ads, offsite-cta, ... Those name a
+    // step of our own funnel, not a channel, so they must not override it.
+    if (/^(guide|offsite|cta|listing|buy|mc-)/.test(tag)) tag = "";
+    if (tag) return pin(tag);
     var ref = "";
     try { ref = (document.referrer || "").toLowerCase(); } catch (e) {}
-    if (!ref) return "direct";
-    if (ref.indexOf(location.host) !== -1) return "direct";   // internal link
+    if (!ref) return pin("direct");
+    if (ref.indexOf(location.host) !== -1) return pin("direct");   // internal link
     var host = "";
     try { host = new URL(ref).hostname.replace(/^www\./, ""); } catch (e) {}
     for (var i = 0; i < MAP.length; i++) {
       var pat = MAP[i][0];
       if (host ? host.indexOf(pat) === 0 || host.indexOf("." + pat) !== -1 : ref.indexOf(pat) !== -1) {
-        return MAP[i][1];
+        return pin(MAP[i][1]);
       }
     }
-    return "other";   // unmapped referrer: kept in the closed list on purpose
+    return pin("other");   // unmapped referrer: kept in the closed list on purpose
   }
 
   function day() {
