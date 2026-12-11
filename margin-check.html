@@ -172,22 +172,10 @@
   </footer>
 </div>
 
+<script src="track.js"></script>
 <script>
 const CONFIG = { paymentUrl: "https://app.lava.top/products/3c8f2202-7e39-45b2-9fd8-2430eac56e61" };
 
-function ping(path) {
-  try {
-    fetch("https://abacus.jasoncameron.dev/hit/ibudahin-truemargin/" + path,
-      { mode: "no-cors", keepalive: true, cache: "no-store" }).catch(() => {});
-  } catch (e) {}
-}
-function src() {
-  try {
-    const q = new URLSearchParams(location.search);
-    return (q.get("utm_source") || q.get("ref") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
-  } catch (e) { return ""; }
-}
-function track(ev) { ping(ev); const s = src(); if (s) ping(ev + "--" + s); }
 
 function payUrl() {
   let url = CONFIG.paymentUrl;

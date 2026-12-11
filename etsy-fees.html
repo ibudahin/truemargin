@@ -301,22 +301,8 @@
     TrueMargin is an independent calculator, not affiliated with Etsy. This page is an estimate for pricing decisions, not tax or accounting advice. <a href="./">Calculator</a> · <a href="etsy-offsite-ads.html">Offsite ads</a> · <a href="sample-report.html">Sample report</a> · <a href="mailto:ibudahin@gmail.com">ibudahin@gmail.com</a>
   </footer>
 </div>
+<script src="track.js"></script>
 <script>
-  // Anonymous aggregate counters: page views and checkout clicks. No cookies,
-  // no identifiers — utm_source only selects which counter to increment.
-  function ping(path) {
-    try {
-      fetch("https://abacus.jasoncameron.dev/hit/ibudahin-truemargin/" + path,
-        { mode: "no-cors", keepalive: true, cache: "no-store" }).catch(() => {});
-    } catch (e) {}
-  }
-  function src() {
-    try {
-      const q = new URLSearchParams(location.search);
-      return (q.get("utm_source") || q.get("ref") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
-    } catch (e) { return ""; }
-  }
-  function track(ev) { ping(ev); const s = src(); if (s) ping(ev + "--" + s); }
   track("guide");
   const b = document.getElementById("buy-guide");
   if (b) b.addEventListener("click", function () { track("buy"); });

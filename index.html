@@ -208,7 +208,7 @@
   <h2 id="why">Why this isn't a lead magnet</h2>
   <div class="steps">
     <div class="step"><b>Rates come from Etsy, not from me</b><p>Every rate comes from Etsy's <a href="https://www.etsy.com/legal/fees/">published fee schedule</a> and its <a href="https://help.etsy.com/hc/en-gb/articles/1500011073202-What-is-a-Regulatory-Operating-Fee">regulatory fee table</a>, checked 5 Dec 2026 — including the June 2026 increases.</p></div>
-    <div class="step"><b>One person, not a funnel</b><p>No signup, no cookies, no personal data — the math runs in your browser. The only counter is an anonymous page hit. The report is a one-time purchase, not a subscription, and there's no upsell after it.</p></div>
+    <div class="step"><b>One person, not a funnel</b><p>No signup, no cookies, no personal data — the math runs in your browser. The only counters are anonymous hits: that the page opened, and which channel sent you — no cookies, no identifiers. The report is a one-time purchase, not a subscription, and there's no upsell after it.</p></div>
     <div class="step"><b>Honest about the limits</b><p>It is an estimate: no income tax, VAT on fees, Etsy Ads or subscription fees. Non-US processing fees are converted to USD at the 5 Dec 2026 rate. Enough to see which listings lose money — not a substitute for bookkeeping.</p></div>
   </div>
   <p class="micro" style="margin-top:14px">Question before you buy? Email <a href="mailto:ibudahin@gmail.com">ibudahin@gmail.com</a> — you get me, not a support queue.</p>
@@ -236,6 +236,7 @@
   </footer>
 </div>
 
+<script src="track.js"></script>
 <script>
 const CONFIG = {
   // Lava.top product link, e.g. "https://app.lava.top/products/<id>".
@@ -245,29 +246,6 @@ const CONFIG = {
   email: "ibudahin@gmail.com"
 };
 
-// Aggregate counters: counts only — no cookies, no identifiers.
-// "landing" = page opened, "buy" = someone went to checkout. A ?utm_source=
-// label only selects which counter to increment ("landing--fb"); nothing about
-// the visitor is stored or sent.
-function ping(path) {
-  try {
-    fetch("https://abacus.jasoncameron.dev/hit/ibudahin-truemargin/" + path,
-      { mode: "no-cors", keepalive: true, cache: "no-store" }).catch(() => {});
-  } catch (e) {}
-}
-
-function src() {
-  try {
-    const q = new URLSearchParams(location.search);
-    return (q.get("utm_source") || q.get("ref") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 24);
-  } catch (e) { return ""; }
-}
-
-function track(ev) {
-  ping(ev);
-  const s = src();
-  if (s) ping(ev + "--" + s);
-}
 
 // Deep links: ?price=24&shipcost=4.80&cogs=6.50 pre-fill the calculator.
 // Also accepts region (US, UK, EU, CA, CA-INTL, AU, AU-INTL, NZ, NZ-INTL, IN,
